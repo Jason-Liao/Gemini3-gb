@@ -18,6 +18,12 @@ A web-based Gameboy (DMG) emulator built with vanilla JavaScript and Vite.
 - ✅ OAM DMA transfers
 - ✅ Window layer rendering
 
+## Screenshot
+
+![Pokemon Blue running in the emulator](screenshot.png)
+
+*Pokemon Blue successfully running with sprite rendering, backgrounds, and UI elements*
+
 ## Getting Started
 
 ### Prerequisites
