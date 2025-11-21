@@ -1,0 +1,216 @@
+:root {
+  --gb-case: #c0c0c0;
+  --gb-screen-bezel: #777;
+  --gb-screen-bg: #9bbc0f;
+  --gb-dpad: #333;
+  --gb-button-a: #a9364a;
+  --gb-button-b: #a9364a;
+  --gb-select-start: #666;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  background-color: #242424;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  justify-content: center;
+  background: #1a1a1a;
+}
+
+#app {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.gameboy-case {
+  background-color: var(--gb-case);
+  width: 320px;
+  height: 540px;
+  border-radius: 10px 10px 40px 10px;
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.5), inset 2px 2px 5px rgba(255,255,255,0.5), inset -2px -2px 5px rgba(0,0,0,0.2);
+  position: relative;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.screen-container {
+  background-color: var(--gb-screen-bezel);
+  width: 260px;
+  height: 200px;
+  border-radius: 10px 10px 30px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10px;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+.screen-bezel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+canvas#screen {
+  background-color: var(--gb-screen-bg);
+  width: 160px; /* Scaled up via CSS if needed, but let's keep 1:1 or 2:1 logic in JS or CSS transform */
+  height: 144px;
+  image-rendering: pixelated;
+  border: 2px solid #555;
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.2);
+  width: 200px; /* Display size */
+  height: 180px; /* Display size approx */
+}
+
+.battery-light {
+  width: 8px;
+  height: 8px;
+  background-color: #333; /* Off state */
+  border-radius: 50%;
+  margin-top: -50px; /* Position hack */
+  margin-left: 5px;
+}
+
+.battery-light.on {
+  background-color: #f00;
+  box-shadow: 0 0 5px #f00;
+}
+
+.logo {
+  color: #ccc;
+  font-style: italic;
+  font-weight: bold;
+  margin-top: 5px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.controls {
+  width: 100%;
+  height: 200px;
+  position: relative;
+  margin-top: 20px;
+}
+
+.d-pad {
+  position: absolute;
+  top: 40px;
+  left: 20px;
+  width: 90px;
+  height: 90px;
+}
+
+.d-pad-h {
+  position: absolute;
+  top: 30px;
+  left: 0;
+  width: 90px;
+  height: 30px;
+  background-color: var(--gb-dpad);
+  border-radius: 5px;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.d-pad-v {
+  position: absolute;
+  top: 0;
+  left: 30px;
+  width: 30px;
+  height: 90px;
+  background-color: var(--gb-dpad);
+  border-radius: 5px;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.action-buttons {
+  position: absolute;
+  top: 50px;
+  right: 20px;
+  width: 100px;
+  height: 50px;
+  display: flex;
+  gap: 15px;
+  transform: rotate(-25deg);
+}
+
+.button-a, .button-b {
+  width: 35px;
+  height: 35px;
+  background-color: var(--gb-button-a);
+  border-radius: 50%;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+
+.button-a:active, .button-b:active {
+  transform: scale(0.95);
+  box-shadow: inset 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+.option-buttons {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+}
+
+.button-select, .button-start {
+  width: 50px;
+  height: 12px;
+  background-color: var(--gb-select-start);
+  border-radius: 10px;
+  transform: rotate(-25deg);
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+
+.speaker {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  transform: rotate(-25deg);
+}
+
+.grill {
+  width: 60px;
+  height: 4px;
+  background-color: rgba(0,0,0,0.1);
+  margin-bottom: 4px;
+  border-radius: 2px;
+}
+
+.ui-controls {
+  background: #333;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 320px;
+}
+
+.status-bar {
+  color: #aaa;
+  font-size: 12px;
+  font-family: monospace;
+}
