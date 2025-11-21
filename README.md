@@ -4,7 +4,7 @@ A web-based Gameboy (DMG) emulator built with vanilla JavaScript and Vite.
 
 ## 🤖 AI-Generated Project
 
-**This entire project was written by Gemini AI (Gemini 2.0 Flash Experimental Thinking Mode) with zero human code intervention.** All source code, architecture decisions, debugging, and fixes were generated purely through AI assistance.
+**This entire project was written by Gemini 3 AI  with zero human code intervention.** All source code, architecture decisions, debugging, and fixes were generated purely through AI assistance.
 
 ## Features
 
